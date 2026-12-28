@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080914">
+  <meta name="description" content="Contact RoboAut about sponsorship opportunities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Sponsorship Enquiry | RoboAut</title>
+</head>
+<body>
+  <div class="bg-grid"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <div id="siteHeader"></div>
+  <main class="page-main">
+    <!-- SPONSOR ENQUIRY: submitted details are sent to the email in site-config.js. -->
+    <section class="sponsor-form-section wrap">
+      <div class="section-title">
+        <span class="eyebrow">PARTNER WITH ROBOAUT</span>
+        <h1>Become a <em>Sponsor</em></h1>
+        <p>Share your details and our team will get in touch with you.</p>
+      </div>
+      <form class="sponsor-form panel" id="sponsorEnquiryForm" method="POST">
+        <input type="hidden" name="_subject" value="New RoboAut Sponsorship Enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <label for="sponsorTier">Sponsorship package</label>
+        <select id="sponsorTier" name="Sponsorship Package" required>
+          <option value="">Select a package</option>
+          <option>Platinum</option><option>Gold</option><option>Silver</option>
+          <option>Custom / Not sure yet</option>
+        </select>
+        <label for="companyName">Company / Organisation name</label>
+        <input id="companyName" name="Company / Organisation" type="text" placeholder="Enter organisation name" required>
+        <label for="contactPerson">Contact person</label>
+        <input id="contactPerson" name="Contact Person" type="text" placeholder="Your full name" required>
+        <div class="form-two-columns">
+          <div><label for="sponsorEmail">Email address</label><input id="sponsorEmail" name="Email" type="email" placeholder="name@company.com" required></div>
+          <div><label for="sponsorPhone">Phone number</label><input id="sponsorPhone" name="Phone" type="tel" placeholder="Your contact number" required></div>
+        </div>
+        <label for="sponsorMessage">Message / Sponsorship requirements</label>
+        <textarea id="sponsorMessage" name="Message" rows="5" placeholder="Tell us how you would like to collaborate..."></textarea>
+        <button class="package-cta sponsor-submit" type="submit">Send Sponsorship Enquiry</button>
+        <p class="form-note">Your details will be sent to the RoboAut sponsorship contact email.</p>
+      </form>
+    </section>
+  </main>
+  <div id="siteFooter"></div>
+  <script src="site-config.js"></script><script src="shared.js"></script><script src="data.js"></script><script src="script.js"></script>
+  <script>
+    // Read the package selected on the Sponsors page and preselect it in the form.
+    const chosenTier = new URLSearchParams(location.search).get('tier');
+    if (chosenTier) document.getElementById('sponsorTier').value = chosenTier;
+    // The destination email is changed only in site-config.js, not in this page.
+    document.getElementById('sponsorEnquiryForm').action = `https://formsubmit.co/${window.ROBOAUT_SITE.sponsorEmail}`;
+  </script>
+</body>
+</html>
